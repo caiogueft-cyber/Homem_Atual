@@ -1,0 +1,253 @@
+!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portal Masculino — Estilo, Saúde, Economia e Jogos</title>
+  <meta name="description" content="Portal com conteúdo sobre moda masculina, saúde e bem-estar, economia pessoal e jogos." />
+  <style>
+    /* Reset simples */
+    ,::before,*::after{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background:#0f1724;color:#e6eef8;line-height:1.45;
+      --bg:#0f1724;--card:#111827;--accent:#1f6feb;--muted:#9aa4b2;--accent-2:#c6861f
+    }
+
+    a{color:inherit;text-decoration:none}
+
+    /* Layout */
+    header{position:sticky;top:0;background:linear-gradient(180deg, rgba(15,23,36,0.9), rgba(15,23,36,0.7));backdrop-filter: blur(6px);z-index:40;border-bottom:1px solid rgba(255,255,255,0.03)}
+    .container{max-width:1100px;margin:0 auto;padding:1rem}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+    .brand{display:flex;gap:.75rem;align-items:center}
+    .logo{width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;font-weight:700}
+    nav ul{display:flex;gap:.6rem;align-items:center;list-style:none;margin:0;padding:0}
+    nav li{padding:.35rem .6rem;border-radius:8px}
+    nav li:hover{background:rgba(255,255,255,0.02)}
+    .cta{padding:.45rem .75rem;border-radius:8px;background:var(--accent);color:#fff;font-weight:600}
+
+    /* Mobile */
+    .menu-toggle{display:none}
+    @media (max-width:880px){
+      nav ul{display:none;position:absolute;right:1rem;top:64px;flex-direction:column;background:var(--bg);border:1px solid rgba(255,255,255,0.03);padding:.75rem;border-radius:8px}
+      .menu-toggle{display:block}
+    }
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:1rem;align-items:start;padding:2rem 0}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:1.25rem;border-radius:12px}
+    .hero h1{margin:0 0 .35rem;font-size:1.6rem}
+    .hero p{margin:0;color:var(--muted)}
+
+    /* Highlights */
+    .highlights{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem}
+    .card{background:var(--card);padding:1rem;border-radius:12px}
+    .card h3{margin:.2rem 0 .6rem}
+    .muted{color:var(--muted);font-size:.95rem}
+
+    /* Main grid */
+    main{display:grid;grid-template-columns:2fr 1fr;gap:1rem;padding:1rem 0}
+    .section{margin-bottom:1rem}
+    .articles{display:grid;gap:.8rem}
+    .article{display:flex;gap:.8rem;align-items:center;padding:.8rem;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent)}
+    .thumb{width:120px;height:72px;border-radius:8px;flex-shrink:0;background:linear-gradient(135deg,#111,#222)}
+    .article h4{margin:0 0 .25rem}
+    .small{font-size:.9rem;color:var(--muted)}
+
+    /* Sidebar */
+    aside .widget{background:var(--card);padding:1rem;border-radius:10px;margin-bottom:.8rem}
+
+    /* Footer */
+    footer{margin-top:1.25rem;padding:1rem 0;border-top:1px solid rgba(255,255,255,0.03);color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width:1100px){.hero{grid-template-columns:1fr 300px}}
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr}
+      main{grid-template-columns:1fr}
+      .highlights{grid-template-columns:repeat(2,1fr)}
+      .logo{width:40px;height:40px}
+      .thumb{width:96px;height:64px}
+    }
+
+    /* Utility */
+    .row{display:flex;gap:1rem;align-items:center}
+    .kicker{font-size:.82rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">PM</div>
+        <div>
+          <div style="font-weight:700">Portal Masculino</div>
+          <div class="muted" style="font-size:.85rem">Estilo · Saúde · Economia · Jogos</div>
+        </div>
+      </div>
+
+      <button class="menu-toggle" aria-expanded="false" aria-label="Abrir menu" onclick="toggleMenu(this)">☰</button>
+
+      <nav>
+        <ul id="main-nav">
+          <li><a href="#moda">Moda</a></li>
+          <li><a href="#saude">Saúde</a></li>
+          <li><a href="#economia">Economia</a></li>
+          <li><a href="#jogos">Jogos</a></li>
+          <li><a class="cta" href="#assine">Assine</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section style="padding:0">
+      <div class="hero">
+        <div class="hero-card">
+          <div class="kicker">Destaque</div>
+          <h1>Como alinhar estilo e conforto: guia prático para o dia a dia</h1>
+          <p class="muted">Dicas rápidas de moda e autocuidado para o homem moderno — do trabalho ao fim de semana.</p>
+          <div style="margin-top:1rem;display:flex;gap:.5rem;flex-wrap:wrap">
+            <a href="#moda" class="cta" style="background:var(--accent);">Ler sobre moda</a>
+            <a href="#saude" class="cta" style="background:transparent;border:1px solid rgba(255,255,255,0.06);">Saúde & Bem-estar</a>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:.8rem">
+          <div class="card">
+            <div class="kicker">Últimas</div>
+            <h3>Notícias rápidas</h3>
+            <p class="muted">Lançamentos, promoções e eventos relevantes do universo masculino — atualizados diariamente.</p>
+          </div>
+
+          <div class="card">
+            <div class="kicker">Newsletter</div>
+            <h3>Assine e receba conteúdo exclusivo</h3>
+            <p class="muted">Resumo semanal com dicas de estilo, finanças e lançamentos de jogos.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="highlights" aria-hidden="false">
+        <div class="card">
+          <div class="kicker">Moda</div>
+          <h3>Looks essenciais primavera/verão</h3>
+          <p class="muted">Peças-chave e combinações fáceis.</p>
+        </div>
+        <div class="card">
+          <div class="kicker">Saúde</div>
+          <h3>Treino de 20 minutos para todos os dias</h3>
+          <p class="muted">Rotina rápida e eficiente.</p>
+        </div>
+        <div class="card">
+          <div class="kicker">Economia</div>
+          <h3>Como começar a investir com baixo salário</h3>
+          <p class="muted">Passos práticos e seguros.</p>
+        </div>
+      </div>
+    </section>
+
+    <div style="grid-column:1 / -1"></div>
+
+    <section class="section" aria-label="Conteúdo principal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem">
+        <div class="kicker">Artigos</div>
+        <div class="muted">Ordenar por: Recentes</div>
+      </div>
+
+      <div class="articles">
+        <article class="article" id="moda">
+          <div class="thumb" style="background-image:linear-gradient(135deg,#0f1724,#1f2937)"></div>
+          <div>
+            <h4>Guia de alfaiataria casual</h4>
+            <div class="small muted">Aprenda a ajustar seu guarda-roupa com peças que funcionam do trabalho ao happy hour.</div>
+          </div>
+        </article>
+
+        <article class="article" id="saude">
+          <div class="thumb" style="background-image:linear-gradient(135deg,#06121a,#0b2a3b)"></div>
+          <div>
+            <h4>Alimentação para energia diária</h4>
+            <div class="small muted">Receitas simples, baratas e com nutrientes chave.</div>
+          </div>
+        </article>
+
+        <article class="article" id="economia">
+          <div class="thumb" style="background-image:linear-gradient(135deg,#07140a,#12321a)"></div>
+          <div>
+            <h4>Planejamento financeiro: 5 passos iniciais</h4>
+            <div class="small muted">Organize suas finanças sem complicação.</div>
+          </div>
+        </article>
+
+        <article class="article" id="jogos">
+          <div class="thumb" style="background-image:linear-gradient(135deg,#1b0630,#391648)"></div>
+          <div>
+            <h4>Lançamentos de games do mês</h4>
+            <div class="small muted">O que jogar em 2025: novidades e prévias.</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <aside style="grid-column:2 / 3;">
+      <div class="widget">
+        <div class="kicker">Populares</div>
+        <h4>Os 5 artigos mais lidos</h4>
+        <ol class="muted">
+          <li>Como montar um look versátil</li>
+          <li>Treino em casa sem equipamento</li>
+          <li>Investimentos para iniciantes</li>
+          <li>Setup gamer por menos</li>
+          <li>Skincare para pele oleosa</li>
+        </ol>
+      </div>
+
+      <div class="widget">
+        <div class="kicker">Assine</div>
+        <h4>Receba nosso boletim</h4>
+        <form onsubmit="event.preventDefault();alert('Obrigado! Em breve você receberá novidades.');">
+          <input aria-label="Email" type="email" placeholder="seu@email.com" style="width:100%;padding:.6rem;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;margin-bottom:.6rem">
+          <button class="cta" style="width:100%">Assinar</button>
+        </form>
+      </div>
+
+      <div class="widget">
+        <div class="kicker">Publicidade</div>
+        <div class="muted">Espaço disponível para parceiros e marcas.</div>
+      </div>
+    </aside>
+
+    <footer style="grid-column:1 / -1">
+      <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap">
+        <div>
+          <strong>Portal Masculino</strong><div class="muted">© 2025 — Conteúdo informativo</div>
+        </div>
+        <div class="muted">Feito para homens práticos. Política de privacidade · Termos</div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Toggle menu (mobile)
+    function toggleMenu(btn){
+      const nav = document.getElementById('main-nav');
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', !expanded);
+      if(nav.style.display === 'flex') nav.style.display = '';
+      else nav.style.display = 'flex';
+    }
+
+    // Small accessibility enhancement: focus outlines when navigating by keyboard
+    (function(){
+      function handleFirstTab(e){
+        if(e.key === 'Tab') document.body.classList.add('user-is-tabbing');
+      }
+      window.addEventListener('keydown',handleFirstTab,{once:true});
+    })();
+  </script>
+
+</body>
+</html>
